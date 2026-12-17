@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>LIVE LENS — Wireless Camera</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">◉</span><span>LIVE<span class="brand-light">LENS</span></span></a>
+    <div class="top-status"><span class="pulse"></span><span id="connectionLabel">Ready to connect</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">WIRELESS CAMERA SYSTEM</div>
+      <h1>Your camera.<br><span>On another screen.</span></h1>
+      <p>Turn one phone into a live camera and watch from another device over Wi-Fi or the internet.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="video-card">
+        <div class="video-head">
+          <div><span class="live-dot" id="liveDot"></span><strong id="videoTitle">Camera preview</strong></div>
+          <span class="video-tag" id="videoTag">LOCAL PREVIEW</span>
+        </div>
+        <div class="video-stage" id="videoStage">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <video id="localVideo" autoplay playsinline muted></video>
+          <div class="empty-state" id="emptyState">
+            <div class="camera-icon">◉</div>
+            <strong>Your video appears here</strong>
+            <span>Choose Camera or Viewer to get started.</span>
+          </div>
+          <div class="stage-overlay" id="stageOverlay">LIVE LENS</div>
+        </div>
+        <div class="video-controls">
+          <button class="icon-btn" id="muteBtn" title="Mute microphone" disabled>Mic on</button>
+          <button class="icon-btn" id="videoBtn" title="Turn camera off" disabled>Camera on</button>
+          <button class="icon-btn" id="flipBtn" title="Switch front/back camera" disabled>Switch camera</button>
+          <button class="icon-btn" id="fullBtn">Full screen</button>
+        </div>
+      </div>
+
+      <aside class="control-card">
+        <div class="section-label">01 / CHOOSE YOUR DEVICE ROLE</div>
+        <div class="role-switch">
+          <button class="role-btn active" id="cameraRole"><span>◉</span> Camera</button>
+          <button class="role-btn" id="viewerRole"><span>▣</span> Viewer</button>
+        </div>
+        <p class="helper" id="roleHelp">This phone will broadcast its camera to other devices in your room.</p>
+
+        <div class="section-label room-label">02 / PRIVATE ROOM</div>
+        <label for="roomCode">Room code</label>
+        <div class="code-row">
+          <input id="roomCode" maxlength="8" placeholder="e.g. LENS482" autocomplete="off" spellcheck="false">
+          <button class="small-btn" id="generateBtn">Generate</button>
+        </div>
+        <div class="hint">Use the same code on the camera phone and viewer phone.</div>
+        <button class="primary-btn" id="connectBtn">Start camera &amp; connect <span>→</span></button>
+        <button class="secondary-btn" id="disconnectBtn" disabled>Disconnect</button>
+
+        <div class="room-info" id="roomInfo">
+          <div class="room-info-icon">⌁</div>
+          <div><strong>Ready when you are</strong><span>Choose a role and connect with a room code.</span></div>
+        </div>
+        <div class="section-label network-label">CONNECTION</div>
+        <div class="network-row"><span>Signaling server</span><strong id="serverStatus">Not connected</strong></div>
+        <div class="network-row"><span>Video link</span><strong id="peerStatus">Waiting</strong></div>
+      </aside>
+    </section>
+
+    <section class="steps">
+      <div class="section-label">HOW TO CONNECT</div>
+      <div class="step-grid">
+        <div class="step"><b>1</b><strong>Open on both phones</strong><span>Visit this website on both devices.</span></div>
+        <div class="step"><b>2</b><strong>Start the camera</strong><span>Select Camera and allow camera permission.</span></div>
+        <div class="step"><b>3</b><strong>Join as viewer</strong><span>Enter the same room code on the second phone.</span></div>
+      </div>
+    </section>
+    <footer>LIVE LENS <span>•</span> Private peer-to-peer video. Use only cameras you own or have permission to access.</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
