@@ -163,7 +163,7 @@
     try {
       if (role === "camera") await startCamera();
       const protocol = location.protocol === "https:" ? "wss:" : "ws:";
-      ws = new WebSocket(`${protocol}//${location.host}`);
+      ws = new WebSocket("wss://live-lens-q7zw.onrender.com");
       ws.onopen = () => {
         els.server.textContent = "Connected";
         setStatus("Joining room");
